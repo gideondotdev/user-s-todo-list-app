@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<form method="POST" action="" class="max-w-lg mx-auto mt-10 bg-white shadow-xl rounded-2xl p-8 space-y-6 border border-gray-100">
+    {% csrf_token %}
+
+    <!-- Title -->
+    <div>
+        <label for="id_title" class="block text-sm font-semibold text-gray-700 mb-2">
+            Title
+        </label>
+        <input
+            type="text"
+            name="title"
+            value="more tasks"
+            maxlength="200"
+            required
+            id="id_title"
+            class="w-full px-4 py-3 text-black rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+            placeholder="Enter task title"
+        >
+    </div>
+
+    <!-- Complete -->
+    <div class="flex items-center gap-3">
+        <input
+            type="checkbox"
+            name="complete"
+            id="id_complete"
+            class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300"
+        >
+        <label for="id_complete" class="text-sm font-medium text-gray-700">
+            Mark as Complete
+        </label>
+    </div>
+
+    <!-- Description -->
+    <div>
+        <label for="id_description" class="block text-sm font-semibold text-gray-700 mb-2">
+            Description
+        </label>
+        <textarea
+            name="description"
+            cols="40"
+            rows="6"
+            required
+            id="id_description"
+            class="w-full px-4 py-3 rounded-xl border border-gray-300 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-black duration-200"
+            placeholder="Write task description..."
+        ></textarea>
+    </div>
+
+    <!-- Submit Button -->
+    <button
+        type="submit"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl shadow-md transition duration-300"
+    >
+        Update Task
+    </button>
+</form>
+  {% endblock content %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

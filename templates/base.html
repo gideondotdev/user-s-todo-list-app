@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Todo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+</head>
+<body class="bg-gray-100 min-h-screen text-white">
+
+  <!-- Header -->
+  <header class="w-full bg-[linear-gradient(-45deg,#2c5364,#0f2027)] border-b border-white/10 bg-white/5 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold"><img src="{% static 'images/agile.png' %}" alt="Logo" class="w-full h-full object-cover"></div>
+        <span class="text-lg font-semibold tracking-tight">Task Mate</span>
+      </div>
+
+
+      <div class="w-96 flex items-center justify-center gap-8">
+      
+          <a href="{% url 'home-tasks' %}"><span class="text-lg font-medium">Home</span></a>
+          <a href="{% url 'about-us' %}"><span class="text-lg font-medium">About</span></a>
+          <a href="{% url 'my-profile' %}"><span class="text-lg font-medium">Profile</span></a>
+          <span class="text-lg font-medium">Alerts</span>
+          
+
+
+        </div>
+
+
+      <!-- User Info -->
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:flex flex-col text-right">
+          <span class="text-xs text-gray-400">Hi {{user.username}}</span>
+        </div>
+
+        <!-- Avatar -->
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-semibold">
+          <img src="{{user.profile.image.url}}">
+        </div>
+
+        <!-- Logout -->
+        
+        <a href="{% url 'account_logout' %}"><button class="ml-2 px-4 py-2 text-sm rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500/30 transition">
+          Logout
+        </button></a>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold"><img src="{% static 'images/settings.png' %}" alt="Logo" class="w-full h-full object-cover"></div>
+
+    </div>
+
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+}
+    /* Smooth scrolling */
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 10px; /* slightly larger for better rounding */
+    }
+
+    /* Firefox support */
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #6366f1 transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #6366f1, #a855f7);
+      border-radius: 9999px; /* fully rounded */
+      border: 2px solid transparent; /* creates inner padding */
+      background-clip: content-box; /* keeps gradient inside rounded shape */
+      transition: all 0.3s ease;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(to bottom, #818cf8, #c084fc);
+    }
+
+    /* Scroll fade effect */
+    .fade-mask {
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    }
+  </style>
+
+  </header>
+
+  <!-- Main Content -->
+  
+
+  {% block content %}
+
+  {% endblock content %}
+
+
+
+<script>
+    document.body.addEventListener('htmx:configRequest', (event) => {
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        event.detail.headers['X-CSRFToken'] = csrfToken;
+    });
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+
+
+{% for tasks in incomplete_tasks %}
+
+<li
+  class="flex items-center justify-between bg-white/8 border border-white/10 px-4 py-3 rounded-xl hover:bg-white/10 transition">
+  <div class="flex items-center gap-3">
+   
+    <span class="text-sm">{{tasks.title}}</span>
+  </div>
+
+</li>
+
+{% endfor %}
+

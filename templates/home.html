@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lite Blogger</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+
+
+</head>
+<body>
+
+<section class="hero">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<h1 class="title">Task Mate</h1>
+
+<h2 class="typing"></h2>
+
+<p class="subtitle">
+Every journey begins with a step
+</p>
+
+<a href="{% url 'home-tasks' %}"><button class="explore">Start Your Daily Tasks </button></a>
+
+</div>
+
+</section>
+
+<style>
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serifz;
+}
+
+/* HERO SECTION */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+
+background:linear-gradient(-45deg,#2c5364,#0f2027);
+background-size:400% 400%;
+
+animation:gradientMove 12s ease infinite;
+color:white;
+}
+
+@keyframes gradientMove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.3);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:700px;
+}
+
+/* TITLE */
+
+.title{
+font-size:80px;
+font-family:'Playfair Display',serif;
+margin-bottom:10px;
+letter-spacing:2px;
+}
+
+/* TYPING TEXT */
+
+.typing{
+font-size:28px;
+margin-bottom:20px;
+color:#f1f1f1;
+}
+
+/* SUBTITLE */
+
+.subtitle{
+font-size:18px;
+margin-bottom:35px;
+line-height:1.6;
+opacity:0.9;
+}
+
+/* BUTTON */
+
+.explore{
+padding:14px 32px;
+border:none;
+background:white;
+color:black;
+font-size:16px;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.explore:hover{
+transform:scale(1.1);
+background:#ff7a18;
+color:white;
+}
+</style>
+
+<script>
+const text = "Plan. Create. Execute.";
+let index = 0;
+
+function typeEffect(){
+
+if(index < text.length){
+
+document.querySelector(".typing").innerHTML += text.charAt(index);
+
+index++;
+
+setTimeout(typeEffect,80);
+
+}
+
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="flex items-center justify-center mt-10 px-4">
+  <div class="w-full max-w-2xl bg-white shadow-xl rounded-2xl border border-white/15 shadow-2xl rounded-3xl p-6 text-gray-800">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-bold tracking-tight">My Tasks</h1>
+      
+     <a href="{% url 'reminder' %}"><div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold"><img src="{% static 'images/task_reminder.svg' %}" alt="Logo" class="w-full h-full object-cover"></div></a>
+    </div>
+
+    <!-- Input -->
+    <form method="POST" action="">
+      {% csrf_token %}
+      
+      <div class="flex gap-3 mb-6">
+        <input type="text" placeholder="What needs to be done {{user.username}}?"
+          class="flex-1 bg-white/10 border border-black/10 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-400"
+          name="title" required id="id_title" />
+        <input class="bg-indigo-500 hover:bg-indigo-600 text-white px-5 py-3 rounded-xl font-medium transition" type="submit"
+          value="+ Add Task">
+      
+
+      </div>
+    </form>
+
+    <!-- Filters -->
+
+    <div class="flex gap-3 flex-wrap">
+
+    <a href="{% url 'home-tasks' %}"
+       class="px-5 py-2 rounded-xl bg-gray-100 shadow-md text-gray-700 font-medium
+              hover:bg-indigo-600 hover:text-white
+              hover:-translate-y-1 hover:shadow-xl
+              transition-all duration-300">
+        All
+    </a>
+
+    <a href="{% url 'incomplete-tasks' %}"
+       class="px-5 py-2 rounded-xl bg-white shadow-md text-gray-700 font-medium
+              hover:bg-indigo-600 hover:text-white
+              hover:-translate-y-1 hover:shadow-xl
+              transition-all duration-300">
+        Active
+    </a>
+
+    <a href="{% url 'completed-tasks' %}"
+       class="px-5 py-2 rounded-xl bg-white shadow-md text-gray-700 font-medium
+              hover:bg-indigo-600 hover:text-white
+              hover:-translate-y-1 hover:shadow-xl
+              transition-all duration-300">
+        Completed
+    </a>
+
+</div>
+   <br>
+    <div class="max-h-80 overflow-y-auto pr-2 custom-scrollbar">
+      <!-- Todo List -->
+      <ul class="space-y-3">
+
+        <!-- Item -->
+
+        {% include 'tasks/tasks.html' %}
+        {% include 'tasks/completed_tasks.html' %}
+        {% include 'tasks/incomplete_tasks.html' %}
+        
+        
+      </ul>
+    </div>
+    <!-- Footer -->
+    <div class="flex items-center justify-between mt-6 text-sm text-gray-400">
+      <span>{{all_tasks_no}} {{a_text}}{{completed_tasks_no}} {{c_text}}{{incomplete_tasks_no}} {{i_text}}</span>
+      <a href="{% url 'del-completed-tasks' %}" class="hover:text-red-400">Clear completed</a>
+    </div>
+
+  </div>
+
+
+  {% endblock content %}

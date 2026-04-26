@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load allauth i18n %}
+
+{% block head_title %}
+    {% trans "Sign Up" %}
+{% endblock head_title %}
+
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+
+    <div class="w-full max-w-lg bg-white shadow-2xl rounded-2xl p-10">
+
+        <!-- Title -->
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-2">
+            {% trans "Create Account" %}
+        </h1>
+
+        <p class="text-center text-gray-500 text-sm mb-8">
+            Join us today and get started
+        </p>
+
+        <!-- Login link -->
+        {% setvar link %}
+            <a href="{{ login_url }}" class="text-indigo-600 font-medium hover:underline">
+        {% endsetvar %}
+        {% setvar end_link %}
+            </a>
+        {% endsetvar %}
+
+        <p class="text-center text-sm text-gray-600 mb-8">
+            {% blocktranslate %}Already have an account? Then please {{ link }}sign in{{ end_link }}.{% endblocktranslate %}
+        </p>
+
+        {% if not SOCIALACCOUNT_ONLY %}
+
+            {% url 'account_signup' as action_url %}
+
+            <form method="post" action="{{ action_url }}" class="space-y-6">
+
+                {% csrf_token %}
+                {{ redirect_field }}
+
+                <!-- Django form fields -->
+                <div class="space-y-4">
+                    {% element fields form=form unlabeled=True %}
+                    {% endelement %}
+                </div>
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition shadow-md"
+                >
+                    {% trans "Sign Up" %}
+                </button>
+
+            </form>
+
+        {% endif %}
+
+        <!-- Passkey signup -->
+        {% if PASSKEY_SIGNUP_ENABLED %}
+            <div class="mt-6">
+                <button
+                    class="w-full border border-gray-300 text-gray-700 py-3 rounded-xl hover:bg-gray-100 transition"
+                >
+                    {% trans "Sign up using a passkey" %}
+                </button>
+            </div>
+        {% endif %}
+
+        <!-- Social login -->
+        {% if SOCIALACCOUNT_ENABLED %}
+            <div class="mt-8">
+                {% include "socialaccount/snippets/login.html" with page_layout="entrance" %}
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock content %}

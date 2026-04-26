@@ -1,0 +1,4 @@
+<form method="POST" action="{% url 'delete' task.pk %}">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>

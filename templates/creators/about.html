@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins', sans-serif;
+background:#f7f7f7;
+color:#333;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+position:sticky;
+top:0;
+}
+
+nav h2{
+font-family:'Playfair Display', serif;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+/* HERO */
+
+.hero{
+height:60vh;
+background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:55px;
+font-family:'Playfair Display', serif;
+}
+
+/* ABOUT SECTION */
+
+.about{
+padding:80px 10%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:10px;
+}
+
+.about-text h2{
+font-size:36px;
+margin-bottom:20px;
+font-family:'Playfair Display', serif;
+}
+
+.about-text p{
+line-height:1.7;
+margin-bottom:15px;
+}
+
+/* VALUES */
+
+.values{
+padding:80px 10%;
+background:white;
+text-align:center;
+}
+
+.values h2{
+font-family:'Playfair Display', serif;
+font-size:36px;
+margin-bottom:40px;
+}
+
+.value-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.value-card{
+padding:30px;
+background:#f4f4f4;
+border-radius:10px;
+transition:0.3s;
+}
+
+.value-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* TEAM */
+
+.team{
+padding:80px 10%;
+text-align:center;
+}
+
+.team h2{
+font-size:36px;
+margin-bottom:50px;
+font-family:'Playfair Display', serif;
+}
+
+.team-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:40px;
+}
+
+.member img{
+width:100%;
+border-radius:10px;
+}
+
+.member h4{
+margin-top:15px;
+}
+
+/* FOOTER */
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:60px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+
+<section class="hero">
+<h1>About Our Story</h1>
+</section>
+
+
+<section class="about">
+
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+
+<div class="about-text">
+<h2>Who We Are</h2>
+
+<p>
+We are a creative digital team passionate about building beautiful and useful products.
+Our mission is to combine modern technology with timeless design principles.
+</p>
+
+<p>
+Since our beginning we have helped businesses grow through thoughtful design,
+powerful web applications, and strong digital strategy.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="values">
+
+<h2>Our Values</h2>
+
+<div class="value-grid">
+
+<div class="value-card">
+<h3>Innovation</h3>
+<p>We create modern solutions that push technology forward.</p>
+</div>
+
+<div class="value-card">
+<h3>Quality</h3>
+<p>Every product we design is crafted with attention and precision.</p>
+</div>
+
+<div class="value-card">
+<h3>Trust</h3>
+<p>We build long-lasting relationships with our clients.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="team">
+
+<h2>Meet Our Team</h2>
+
+<div class="team-grid">
+
+<div class="member">
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<h4>John Carter</h4>
+<p>Founder</p>
+</div>
+
+<div class="member">
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<h4>Sarah Wilson</h4>
+<p>Designer</p>
+</div>
+
+<div class="member">
+<img src="https://randomuser.me/api/portraits/men/45.jpg">
+<h4>David Lee</h4>
+<p>Developer</p>
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+<p>© 2026 Brand. All Rights Reserved</p>
+</footer>
+
+{% endblock content %}
