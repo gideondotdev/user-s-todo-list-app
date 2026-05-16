@@ -24,8 +24,8 @@ environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 # Twilio settings
 TWILIO_ACCOUNT_SID =os.getenv('TWILIO_ACCOUNT_SID')
 TWILIO_AUTH_TOKEN = os.getenv('TWILIO_AUTH_TOKEN')
-TWILIO_PHONE_NUMBER = env('TWILIO_PHONE_NUMBER')
-MY_PHONE_NUMBER = env('MY_PHONE_NUMBER')
+TWILIO_PHONE_NUMBER = os.getenv('TWILIO_PHONE_NUMBER')
+MY_PHONE_NUMBER = os.getenv('MY_PHONE_NUMBER')
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
