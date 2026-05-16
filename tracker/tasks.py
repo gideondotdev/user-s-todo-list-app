@@ -3,9 +3,8 @@ from django.utils import timezone
 from tasks.models import *
 from twilio.rest import Client
 from django.conf import settings
-from django.contrib.auth.decorators import login_required
 
-@login_required
+
 @shared_task
 def trigger_alarm(alarm_id):
     try:

@@ -11,25 +11,21 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 from django.urls import reverse_lazy
 from pathlib import Path
-import os
 import environ
+import os
 
 
-
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
+BASE_DIR = Path(__file__).resolve().parent.parent
 env = environ.Env()
-environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
+environ.Env.read_env(BASE_DIR / '.env')
+
 
 # Twilio settings
-TWILIO_ACCOUNT_SID =os.getenv('TWILIO_ACCOUNT_SID')
-TWILIO_AUTH_TOKEN = os.getenv('TWILIO_AUTH_TOKEN')
-TWILIO_PHONE_NUMBER = os.getenv('TWILIO_PHONE_NUMBER')
-MY_PHONE_NUMBER = os.getenv('MY_PHONE_NUMBER')
+TWILIO_ACCOUNT_SID =env('TWILIO_ACCOUNT_SID')
+TWILIO_AUTH_TOKEN = env('TWILIO_AUTH_TOKEN')
+TWILIO_PHONE_NUMBER = env('TWILIO_PHONE_NUMBER')
+MY_PHONE_NUMBER = env('MY_PHONE_NUMBER')
 
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Quick-start development settings - unsuitable for production
