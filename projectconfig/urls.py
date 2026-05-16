@@ -27,9 +27,7 @@ urlpatterns = [
     path('',include('tasks.urls')),
     path('accounts/',include('allauth.urls')),
     path('users/',include('users.urls')),
-    path('notifications/',include('notifications.urls')),
-    path('creators/',include('creators.urls')),
-    path('reminder/',include('tracker.urls')),
+
 ]
 
 
